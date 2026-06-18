@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - EduGestão</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <span class="login-logo"><i class="ph ph-book"></i></span>
+                <h1>EduGestão</h1>
+                <p>Sistema de Gestão Escolar</p>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="userType">Tipo de Usuário</label>
+                    <select id="userType" required>
+                        <option value="">Selecione...</option>
+                        <option value="professor">Professor</option>
+                        <option value="aluno">Aluno / Responsável</option>
+                    </select>
+                </div>
+
+                <!-- Grupo da matrícula (visível apenas para alunos) -->
+                <div class="form-group" id="matriculaGroup" style="display: none;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="temMatricula" name="temMatricula">
+                        Já possuo matrícula ativa
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+
+                <button type="submit" class="btn-primary btn-full">
+                    <i class="ph ph-sign-in"></i> Entrar
+                </button>
+            </form>
+
+            <p class="login-hint">Demo: qualquer e-mail e senha funcionam</p>
+            <a href="index.html" class="btn-link">← Voltar ao Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('userType').addEventListener('change', function() {
+            const group = document.getElementById('matriculaGroup');
+            if (this.value === 'aluno') {
+                group.style.display = 'block';
+            } else {
+                group.style.display = 'none';
+                document.getElementById('temMatricula').checked = false;
+            }
+        });
+    </script>
+    <script src="js/app.js"></script>
+</body>
+</html>

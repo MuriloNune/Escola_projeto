@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa - EduGestão</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <h2>EduGestão</h2>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-item">
+                    <span class="nav-icon">📊</span>
+                    <span class="nav-text">Painel</span>
+                </a>
+                <a href="documentacao.html" class="nav-item">
+                    <span class="nav-icon">📋</span>
+                    <span class="nav-text">Documentação</span>
+                </a>
+                <a href="vagas.html" class="nav-item">
+                    <span class="nav-icon">🏫</span>
+                    <span class="nav-text">Vagas</span>
+                </a>
+                <a href="chat.html" class="nav-item">
+                    <span class="nav-icon">💬</span>
+                    <span class="nav-text">Chat</span>
+                </a>
+                <a href="boletim.html" class="nav-item">
+                    <span class="nav-icon">📝</span>
+                    <span class="nav-text">Boletim</span>
+                </a>
+                <a href="mapa.html" class="nav-item active">
+                    <span class="nav-icon">🗺️</span>
+                    <span class="nav-text">Mapa</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="user-info" id="userInfo">
+                    <div class="user-avatar">👤</div>
+                    <div class="user-details">
+                        <span class="user-name" id="userNameDisplay">Visitante</span>
+                        <span class="user-role" id="userRoleDisplay">Não logado</span>
+                    </div>
+                </div>
+                <a href="login.html" class="btn-logout">Sair</a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1>🗺️ Mapa de Escolas Próximas</h1>
+                <div class="topbar-actions">
+                    <button class="btn-primary btn-sm" id="btnMinhaLocalizacao" title="Centralizar na minha localização">📍 Minha Localização</button>
+                    <span class="location-status" id="locationStatus">🔍 Obtendo localização...</span>
+                </div>
+            </header>
+            <div class="content-area mapa-content">
+                <div class="mapa-container">
+                    <div id="map"></div>
+                    <div class="mapa-overlay" id="mapaOverlay" style="display: none;">
+                        <div class="mapa-overlay-content">
+                            <p>📍 <strong>Permita o acesso à localização</strong> para ver as escolas próximas a você.</p>
+                            <button class="btn-primary" id="btnAtivarLocalizacao">Ativar Localização</button>
+                            <button class="btn-link" id="btnLocalizacaoManual">Ou usar localização padrão (São Paulo)</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="mapa-sidebar">
+                    <h3>🏫 Escolas Próximas</h3>
+                    <div class="mapa-escolas-lista" id="mapaEscolasLista">
+                        <!-- Preenchido via JS -->
+                    </div>
+                    <div class="mapa-legenda">
+                        <h4>Legenda</h4>
+                        <div class="legenda-item">
+                            <span class="legenda-marker" style="background: #2563eb;"></span> Sua Localização
+                        </div>
+                        <div class="legenda-item">
+                            <span class="legenda-marker" style="background: #16a34a;"></span> Escola com vagas
+                        </div>
+                        <div class="legenda-item">
+                            <span class="legenda-marker" style="background: #dc2626;"></span> Escola sem vagas
+                        </div>
+                        <div class="legenda-item">
+                            <span class="legenda-raio"></span> Raio de 3 km
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
